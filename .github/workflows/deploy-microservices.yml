@@ -155,6 +155,14 @@ jobs:
 
             cd /home/ec2-user/micro-servicio1
 
+            if ! docker compose version >/dev/null 2>&1; then
+              mkdir -p "$HOME/.docker/cli-plugins"
+              curl -fSL "https://github.com/docker/compose/releases/latest/download/docker-compose-linux-$(uname -m)" \
+                -o "$HOME/.docker/cli-plugins/docker-compose"
+              chmod +x "$HOME/.docker/cli-plugins/docker-compose"
+            fi
+            docker compose version
+
             docker network create cloudnative-net || true
 
             cat > .env <<EOF
