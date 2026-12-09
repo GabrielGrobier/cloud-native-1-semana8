@@ -22,7 +22,7 @@ server:
 
 app:
   consumer:
-    simulate-error-for-product: ${CONSUMER_SIMULATE_ERROR_FOR_PRODUCT:false}
+    simulate-error-for-product: ${CONSUMER_SIMULATE_ERROR_FOR_PRODUCT:true}
   rabbitmq:
     exchange: pedidos.exchange
     queue: pedidos.queue
