@@ -30,6 +30,9 @@ jobs:
           cd producer-service
           mvn -B clean test
 
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -43,6 +46,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./producer-service
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: |
             ${{ env.PRODUCER_IMAGE }}:latest
@@ -72,6 +76,9 @@ jobs:
           cd consumer-service
           mvn -B clean test
 
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -85,6 +92,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./consumer-service
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: |
             ${{ env.CONSUMER_IMAGE }}:latest
